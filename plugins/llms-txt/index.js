@@ -306,7 +306,7 @@ module.exports = function llmsTxtPlugin() {
         '',
         `> ${SUMMARY}`,
         '',
-        'The complete contents of https://docs.zeusln.app, concatenated for LLM',
+        'The complete contents of https://docs.zeusln.com, concatenated for LLM',
         'consumption. Each page below is preceded by its canonical URL.',
         '',
       ];
