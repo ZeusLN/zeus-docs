@@ -12,25 +12,25 @@ ZEUS' embedded node has many different ways to get onboarded onto Lightning with
 
 ## LSPs - pay for a channel with Lightning
 
-An LSP, or Lightning Service Provider, helps connect users to the Lightning network by opening up payment channels to their nodes. You can [learn more about LSPs here](https://docs.zeusln.com/lsp/intro).
+An LSP, or Lightning Service Provider, helps connect users to the Lightning network by opening up payment channels to their nodes. You can [learn more about LSPs here](https://docs.zeusln.app/lsp/intro).
 
 ZEUS has its own LSP, Olympus by ZEUS, that you are connected to by default, but also allows you to use other LSPs.
 
 ### Olympus by ZEUS
 
-By default, ZEUS will use its in-house LSP, Olympus by ZEUS. Invoices you generate will be [wrapped](https://docs.zeusln.com/lsp/wrapped-invoices) and you'll be presented with the fees associated with the service if they're paid.
+By default, ZEUS will use its in-house LSP, Olympus by ZEUS. Invoices you generate will be [wrapped](https://docs.zeusln.app/lsp/wrapped-invoices) and you'll be presented with the fees associated with the service if they're paid.
 
 If you don't have inbound liquidity, Olympus by ZEUS, will open up an instant channel to you, deduct the fee, and send you the remaining amount of the payment.
 
 All you have to do is pay the invoice generated for you in ZEUS with another Lightning wallet, and your channel will open instantly.
 
-[Fees](https://docs.zeusln.com/lsp/fees) for the service start at 10,000 per channel but tend to rise when the blockchain finds itself in a high fee environment.
+[Fees](https://docs.zeusln.app/lsp/fees) for the service start at 10,000 per channel but tend to rise when the blockchain finds itself in a high fee environment.
 
 Another benefit of paying for a channel is cheaper routing fees.
 
 ## Manual channel open - open a channel with on-chain funds
 
-Since ZEUS also has a built-in on-chain wallet, you can also open channels using on-chain funds. Read about [how channels work in ZEUS](https://docs.zeusln.com/for-users/using-zeus/channels).
+Since ZEUS also has a built-in on-chain wallet, you can also open channels using on-chain funds. Read about [how channels work in ZEUS](https://docs.zeusln.app/for-users/using-zeus/channels).
 
 ### Opening a channel to Olympus by ZEUS
 
