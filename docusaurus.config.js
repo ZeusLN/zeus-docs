@@ -11,7 +11,7 @@ const darkCodeTheme = themes.dracula;
 const config = {
   title: 'ZEUS Documentation',
   tagline: 'ZEUS wallet official documentation',
-  url: 'https://docs.zeusln.app/',
+  url: 'https://docs.zeusln.com/',
   baseUrl: '/',
   onBrokenLinks: 'throw',
   markdown: {
