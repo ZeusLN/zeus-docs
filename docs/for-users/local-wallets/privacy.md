@@ -24,7 +24,7 @@ The LSP also provides added privacy to our users by providing them with wrapped 
 
 The LSP is on by default, but users can choose to opt out of it. It is currently only available to use with embedded nodes, but we hope to extend functionality to remote nodes soon.
 
-[Read more about our LSP here.](https://docs.zeusln.app/lsp/intro/?ref=blog.zeusln.com)
+[Read more about our LSP here.](https://docs.zeusln.com/lsp/intro/?ref=blog.zeusln.com)
 
 ## Simple Taproot Channels
 
