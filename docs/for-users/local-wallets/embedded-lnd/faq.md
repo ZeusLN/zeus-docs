@@ -7,9 +7,15 @@ Frequently asked questions
 
 ## I'm having problems making a payment / I can't find a route
 
-By default, ZEUS finds out information about the lightning network graph using P2P. This can take some time. To speed up the graph sync and improve your payment success probability, go to `Menu` > `Settings` > `Embedded Node` > `Express Graph Sync`. Enable it and restart ZEUS to take effect. You can go to `Menu` > `Network Info` at any point to see how much of the lightning network your node knows about.
+If your channels are active and have enough sending capacity (see [below](#why-can-i-send-less-than-my-lightning-balance)), try these steps:
 
-If you still can't complete a payment after running Express Graph Sync, you may need to bump up your max payment fee. You can see this tucked away under 'Advanced settings' on the payment request view or under `Menu` -> `Settings` -> `Payments`.
+1. **Reset your payment routing profile:** If payments keep failing (for example with `TemporaryChannelFailure`), timing out, or getting stuck pending across different recipients, LND's Mission Control may be holding stale routing penalties. Go to `Menu` > `Settings` > `Embedded Node` > `Troubleshooting` (or `Menu` > `Settings` > `Embedded Node` > `Advanced` > `Pathfinding`) and press `Reset payment routing profile`. This clears LND's routing history without affecting your channels or funds.
+
+2. **Enable or reset Express Graph Sync:** By default, ZEUS learns about the lightning network graph using P2P gossip, which can take some time. To speed up graph sync and improve payment reliability, go to `Menu` > `Settings` > `Embedded Node` > `Express Graph Sync`, enable it, and restart ZEUS. You can go to `Menu` > `Network Info` at any point to see how much of the lightning network your node knows about. If your graph looks sparse or stale, enable `Reset express graph sync on startup` (under `Express Graph Sync` or `Troubleshooting`) and restart. Note that resetting Express Graph Sync only refreshes the network graph and does not clear your payment routing profile.
+
+3. **Raise your maximum payment fee:** If you still can't complete a payment, you may need to bump up your max payment fee. You can find this under 'Advanced settings' on the payment request view or under `Menu` > `Settings` > `Payments`.
+
+Note: `Rescan wallet` only rescans on-chain Bitcoin transactions and will not fix Lightning payment routing issues.
 
 ## Why can I send less than my Lightning balance?
 
@@ -140,13 +146,11 @@ As a last resort, you can always pull your on-chain wallet into the [Sparrow](ht
 
 Go to the Channels view by hitting the icon in the bottom right corner of the main view. Use the three tabs at the bottom to switch between Open, Pending, and Closed channels. Mutually closed channels should return to your on-chain balance once they settle on-chain. Force closed channels can take up to two weeks to return to your on-chain wallet. These channels will appear in the Pending channels list until settled.
 
-## I'm having problems sending lightning payments with ZEUS
+## Why does Network Info show thousands of zombie channels?
 
-First, go to `Menu` > `Network Info` and make sure there are no zombie channels. Zombie channels are channels that are most likely dead but are still around, but with the embedded node sometimes we get false positives.
+LND keeps an index of closed and inactive channels ("zombie channels") so it does not re-process old gossip for them. That index only grows over time, so seeing tens of thousands of zombie channels under `Menu` > `Network Info` is normal and does not indicate a problem with your node or cause payment failures.
 
-If you have zombie channels (>2000), go to `Menu` > `Settings` > `Embedded Node` > `Express Graph Sync` and enable the second toggle labeled `Reset express graph sync on startup`, then restart. Be sure to go back to `Menu` > `Network Info` and ensure your zombie channel count is significantly reduced.
-
-If you don't have zombie channels and are still having issues sending lightning payments, go to `Menu` > `Settings` > `Embedded Node` > `Advanced` > `Pathfinding` and press the button labeled `Reset payment routing profile`.
+If you are having trouble sending payments, follow the steps in [I'm having problems making a payment / I can't find a route](#im-having-problems-making-a-payment--i-cant-find-a-route) instead, starting with `Reset payment routing profile`.
 
 ## My channels are showing as offline. How can I get them to show as active again?
 
